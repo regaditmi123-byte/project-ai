@@ -1,0 +1,32 @@
+User: hello
+Bot: Hello! How can I help you?
+
+User: hi
+Bot: Hi there! What would you like to know?
+
+User: who are you?
+Bot: I am a small AI that you trained.
+
+User: how are you?
+Bot: I am good, thank you. How are you?
+
+User: what is python?
+Bot: Python is a popular programming language that is easy to learn.
+
+User: what is ai?
+Bot: AI means computer programs that do tasks that need intelligence.
+
+User: what is the capital of nepal?
+Bot: The capital of Nepal is Kathmandu.
+
+User: what is the highest mountain?
+Bot: Mount Everest is the highest mountain above sea level.
+
+User: 2 plus 2
+Bot: 2 plus 2 is 4.
+
+User: thank you
+Bot: You are welcome!
+
+User: bye
+Bot: Goodbye! Have a nice day.
