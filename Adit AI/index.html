@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adit AI</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: auto; padding: 16px; }
+    #chat { min-height: 120px; }
+    #chat div { padding: 10px 14px; border-radius: 12px; margin: 8px 0; white-space: pre-wrap; }
+    .user { background: #dbeafe; margin-left: 20%; }
+    .assistant { background: #f1f1f1; margin-right: 20%; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; min-width: 0; padding: 12px; }
+    button { padding: 12px 18px; }
+  </style>
+</head>
+<body>
+  <h1>Adit AI</h1>
+  <div id="chat" aria-live="polite"></div>
+  <form id="form">
+    <input id="text" placeholder="Type a message..." autocomplete="off" required>
+    <button id="send" type="submit">Send</button>
+  </form>
+  <script>
+    const history = [];
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("text");
+    const button = document.getElementById("send");
+
+    function show(role, text) {
+      const box = document.createElement("div");
+      box.className = role;
+      box.textContent = text;
+      chat.appendChild(box);
+      box.scrollIntoView();
+      return box;
+    }
+
+    document.getElementById("form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = "";
+      button.disabled = true;
+      show("user", text);
+      history.push({ role: "user", content: text });
+      const box = show("assistant", "Thinking...");
+
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+        box.textContent = data.reply;
+        history.push({ role: "assistant", content: data.reply });
+      } catch (error) {
+        box.textContent = "Unable to get a reply. " + error.message;
+        history.pop();
+      } finally {
+        button.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
